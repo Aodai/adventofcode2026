@@ -26,9 +26,22 @@ fn solve_part1(ids: &Vec<i32>) -> i32 {
     return sorted[0].0 * sorted[1].0 * sorted[2].0;
 }
 
+fn solve_part2(ids: &Vec<i32>) -> i32 {
+    let mut frequency = HashMap::new();
+    for &id in ids {
+        *frequency.entry(id).or_insert(0) += 1;
+    }
+    
+    let mut sorted: Vec<_> = frequency.into_iter().collect();
+    sorted.sort_by(|a, b| a.1.cmp(&b.1));
+    return sorted[0].0 * sorted[1].0 * sorted[2].0;
+}
+
 fn main() {
     let input_file = "input.txt";
     let ids = read_input(input_file);
-    let result = solve_part1(&ids);
-    println!("Result: {}", result);
+    let result1 = solve_part1(&ids);
+    let result2 = solve_part2(&ids);
+    println!("Result (Part 1): {}", result1);
+    println!("Result (Part 2): {}", result2);
 }
